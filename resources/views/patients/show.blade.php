@@ -42,6 +42,39 @@
 </div>
 <div class="heading" style="margin:30px 0 17px">
     <div>
+        <div class="eyebrow">Agenda</div>
+        <h2 style="font-size:21px;margin:4px 0">Rendez-vous</h2>
+    </div>
+    <a class="btn" href="{{ route('appointments.create', ['patient_id' => $patient->id]) }}">＋ Planifier un rendez-vous</a>
+</div>
+<div class="card">
+    @forelse($patient->appointments->sortByDesc('scheduled_at') as $appointment)
+        <div class="visit-top">
+            <div>
+                <strong>{{ $appointment->scheduled_at->format('d/m/Y à H:i') }}</strong>
+                <div class="meta">Dr {{ $appointment->doctor->name }} · {{ $appointment->reason ?: 'Motif non renseigné' }}</div>
+                <div class="meta">
+                    Rappel vocal :
+                    @if($appointment->reminder_status === 'sent')
+                        Appel effectué le {{ $appointment->reminder_sent_at?->format('d/m/Y à H:i') }}
+                    @elseif($appointment->reminder_status)
+                        {{ ['pending' => 'En attente', 'queued' => 'Appel en file', 'failed' => 'Échec de l’appel', 'cancelled' => 'Rappel annulé', 'skipped' => 'Rappel ignoré'][$appointment->reminder_status] ?? 'À programmer' }}
+                    @else
+                        Aucun rappel demandé
+                    @endif
+                </div>
+            </div>
+            <div class="actions">
+                <span class="status {{ $appointment->status }}">{{ ['scheduled' => 'Programmé', 'completed' => 'Terminé', 'cancelled' => 'Annulé'][$appointment->status] }}</span>
+                <a class="btn secondary small" href="{{ route('appointments.edit', $appointment) }}">Modifier</a>
+            </div>
+        </div>
+    @empty
+        <p class="muted">Aucun rendez-vous planifié pour ce patient.</p>
+    @endforelse
+</div>
+<div class="heading" style="margin:30px 0 17px">
+    <div>
         <div class="eyebrow">Suivi médical</div>
         <h2 style="font-size:21px;margin:4px 0">Historique des consultations</h2>
     </div>

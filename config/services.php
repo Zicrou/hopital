@@ -35,4 +35,13 @@ return [
         ],
     ],
 
+    'twilio' => [
+        'account_sid' => env('TWILIO_ACCOUNT_SID'),
+        'auth_token' => env('TWILIO_AUTH_TOKEN'),
+        'from_number' => env('TWILIO_FROM_NUMBER'),
+        'configured' => (bool) (env('TWILIO_ACCOUNT_SID')
+            && env('TWILIO_AUTH_TOKEN')
+            && env('TWILIO_FROM_NUMBER')),
+    ],
+
 ];

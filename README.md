@@ -51,9 +51,32 @@ Laravel chiffre le mot de passe grâce au cast du modèle `User`.
 
 - Recherche de patients par nom ou numéro de dossier ; création d’une fiche avec nom, prénom, date de naissance et coordonnées.
 - Ajout de consultations avec observations et prescription ; l’utilisateur connecté devient l’auteur.
+- Planification, modification, annulation et suivi des rendez-vous par patient et médecin.
+- Rappels vocaux en français 24 h avant un rendez-vous, uniquement si le patient y a consenti.
 - Historique chronologique partagé entre les comptes.
 - Corrections versionnées : le texte initial, chaque version corrigée, le motif, l’auteur et la date restent consultables.
 - Connexion individuelle ; les pages de dossiers sont réservées aux utilisateurs connectés.
+
+## Appels de rappel Twilio
+
+Pour activer les rappels, renseignez dans `.env` les identifiants d’un compte Twilio avec appels sortants et un numéro Twilio compatible voix :
+
+```dotenv
+APP_TIMEZONE=Europe/Paris
+TWILIO_ACCOUNT_SID=AC...
+TWILIO_AUTH_TOKEN=...
+TWILIO_FROM_NUMBER=+...
+QUEUE_CONNECTION=database
+```
+
+Le numéro du patient doit être au format international E.164 (`+` suivi des chiffres). Le personnel doit cocher le consentement au moment de créer ou modifier le rendez-vous. Les rappels sont vérifiés chaque minute par le planificateur et envoyés en file d’attente :
+
+```bash
+php artisan schedule:work
+php artisan queue:work
+```
+
+En production, configurez le cron Laravel (`php artisan schedule:run` chaque minute) et un worker persistant (`php artisan queue:work`). Un compte Twilio d’essai peut limiter les numéros destinataires aux numéros vérifiés. Les appels peuvent entraîner des frais Twilio.
 
 ## Périmètre
 

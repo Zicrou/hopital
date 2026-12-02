@@ -117,6 +117,19 @@
             padding:4px 9px;
             font-size:11px;
             font-weight:700}
+            .status{display:inline-block;
+            border-radius:30px;
+            background:#eaf5f3;
+            color:#23736e;
+            padding:4px 9px;
+            font-size:11px;
+            font-weight:700}
+            .status.cancelled,.status.failed{background:#fff0ef;
+            color:#9c312c}
+            .status.completed,.status.sent{background:#e9f6ef;
+            color:#226344}
+            .status.queued,.status.pending{background:#fff6e8;
+            color:#8c5a11}
             .grid{display:grid;
             gap:14px}
             .grid.three{grid-template-columns:repeat(3,1fr)}.grid.two{grid-template-columns:repeat(2,1fr)}
@@ -146,8 +159,10 @@
             color:#226344}.alert.error-box{background:#fff0ef;
             color:#9c312c}.toolbar{display:flex;
             gap:10px;
-            margin-bottom:18px}.toolbar .input{max-width:420px}.table{width:100%;
-            border-collapse:collapse}.table th{text-align:left;
+            margin-bottom:18px}.toolbar .input{max-width:420px}
+            .table{width:100%;
+            border-collapse:collapse}
+            .table th{text-align:left;
             color:var(--muted);
             font-size:11px;
             font-weight:650;
@@ -201,6 +216,14 @@
             border:1px solid var(--line);
             border-radius:7px;
             font-size:13px}.muted{color:var(--muted)}
+            .table-wrap{overflow-x:auto}
+            .check-row{display:flex;
+            align-items:flex-start;
+            gap:9px;
+            font-size:13px;
+            font-weight:600}
+            .check-row input{margin-top:5px}
+            .inline-form{display:inline}
             .logout{display:inline;
             border:0;
             background:none;
@@ -218,8 +241,10 @@
     <aside class="side">
         <div class="brand">Clinique<span>Dossier patient partagé</span></div>
         <div class="nav-label">Espace de soins</div>
-        <nav class="nav"><a href="{{ route('patients.index') }}" class="{{ request()->routeIs('patients.*') ? 'active' : '' }}">◫ &nbsp;
-             Patients</a></nav>
+        <nav class="nav">
+            <a href="{{ route('patients.index') }}" class="{{ request()->routeIs('patients.*') ? 'active' : '' }}">◫ &nbsp; Patients</a>
+            <a href="{{ route('appointments.index') }}" class="{{ request()->routeIs('appointments.*') ? 'active' : '' }}">◷ &nbsp; Rendez-vous</a>
+        </nav>
         <div class="side-bottom">Accès réservé au personnel autorisé.<br>Les actions sont associées au compte connecté.</div>
     </aside>
     <main class="main">

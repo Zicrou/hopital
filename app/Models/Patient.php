@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Patient extends Model
 {
@@ -11,7 +12,18 @@ class Patient extends Model
 
     protected $fillable = ['patient_number', 'first_name', 'last_name', 'date_of_birth', 'phone', 'email', 'address'];
 
-    protected function casts(): array { return ['date_of_birth' => 'date']; }
+    protected function casts(): array
+    {
+        return ['date_of_birth' => 'date'];
+    }
 
-    public function consultations() { return $this->hasMany(Consultation::class)->latest(); }
+    public function consultations()
+    {
+        return $this->hasMany(Consultation::class)->latest();
+    }
+
+    public function appointments(): HasMany
+    {
+        return $this->hasMany(Appointment::class);
+    }
 }
