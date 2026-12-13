@@ -87,17 +87,43 @@
             <div>
                 <div class="doctor">{{ $consultation->doctor->name }}</div><div class="meta">Consultation · {{ $consultation->created_at->format('d/m/Y à H:i') }}@if($consultation->revisions->isNotEmpty()) · {{ $consultation->revisions->count() }} correction(s) @endif</div></div><a class="btn secondary small" href="{{ route('consultations.corrections.create', $consultation) }}">Corriger</a></div>
         <div class="section-label">Observation actuelle</div><p class="bodycopy">{{ $consultation->current_observation }}</p>
-        <div class="section-label">Prescription actuelle</div><p class="bodycopy">{{ $consultation->current_prescription ?: 'Aucune prescription renseignée.' }}</p>
+        <div class="section-label">Prescriptions actuelles</div>
+        @if($consultation->current_prescriptions !== [])
+            <ul class="bodycopy">
+                @foreach($consultation->current_prescriptions as $prescription)
+                    <li>{{ $prescription['label'] }} · {{ $prescription['quantity'] }} (nombre)</li>
+                @endforeach
+            </ul>
+        @else
+            <p class="bodycopy">Aucune prescription renseignée.</p>
+        @endif
         @if($consultation->revisions->isNotEmpty())
             <div class="correction"><strong>Historique des versions</strong>
                 <p>
                     <b>Version initiale</b> — {{ $consultation->doctor->name }}, {{ $consultation->created_at->format('d/m/Y à H:i') }}<br>
                     <span class="muted">Observation :</span> {{ $consultation->observation }}<br>
-                    <span class="muted">Prescription :</span> {{ $consultation->prescription ?: 'Aucune' }}</p>
+                    <span class="muted">Prescriptions :</span>
+                    @if($consultation->prescriptions->isNotEmpty())
+                        @foreach($consultation->prescriptions as $prescription)
+                            {{ $prescription->label }} · {{ $prescription->quantity }}<br>
+                        @endforeach
+                    @else
+                        Aucune
+                    @endif
+                </p>
                 @foreach($consultation->revisions as $revision)<p><b>Correction {{ $revision->revision_number }}</b> — {{ $revision->editor->name }}, {{ $revision->created_at->format('d/m/Y à H:i') }}<br>
                     <span class="muted">Motif :</span> {{ $revision->reason }}<br>
                     <span class="muted">Observation :</span> {{ $revision->observation }}<br>
-                    <span class="muted">Prescription :</span> {{ $revision->prescription ?: 'Aucune' }}
+                    <span class="muted">Prescriptions :</span>
+                    @if($revision->prescriptions_snapshot !== null)
+                        @forelse($revision->prescriptions_snapshot as $prescription)
+                            {{ $prescription['label'] }} · {{ $prescription['quantity'] }}<br>
+                        @empty
+                            Aucune
+                        @endforelse
+                    @else
+                        Aucune
+                    @endif
                 </p>
             @endforeach
             </div>

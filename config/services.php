@@ -1,5 +1,7 @@
 <?php
 
+$twilioFromNumber = env('TWILIO_FROM_NUMBER') ?: env('TWILIO_PHONE_NUMBER');
+
 return [
 
     /*
@@ -38,10 +40,10 @@ return [
     'twilio' => [
         'account_sid' => env('TWILIO_ACCOUNT_SID'),
         'auth_token' => env('TWILIO_AUTH_TOKEN'),
-        'from_number' => env('TWILIO_FROM_NUMBER'),
+        'from_number' => $twilioFromNumber,
         'configured' => (bool) (env('TWILIO_ACCOUNT_SID')
             && env('TWILIO_AUTH_TOKEN')
-            && env('TWILIO_FROM_NUMBER')),
+            && $twilioFromNumber),
     ],
 
 ];
