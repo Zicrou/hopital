@@ -44,6 +44,7 @@ class AppointmentController extends Controller
             'voice_reminder_consent' => ['sometimes', 'boolean'],
         ]);
 
+
         $patient = Patient::findOrFail($data['patient_id']);
         $consent = $request->boolean('voice_reminder_consent');
         $this->validateVoiceReminder($consent, $patient);
@@ -78,11 +79,11 @@ class AppointmentController extends Controller
             'reason' => ['nullable', 'string', 'max:1000'],
             'status' => ['required', Rule::in(Appointment::STATUSES)],
             'voice_reminder_consent' => ['sometimes', 'boolean'],
-        ]);
+            ]);
 
         $consent = $data['status'] === 'scheduled' && $request->boolean('voice_reminder_consent');
-        $this->validateVoiceReminder($consent, $appointment->patient);
 
+        $this->validateVoiceReminder($consent, $appointment->patient);
         $newScheduledAt = Carbon::createFromFormat(
             'Y-m-d\TH:i',
             $data['scheduled_at'],
